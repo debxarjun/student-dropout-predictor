@@ -1,0 +1,7 @@
+feature_set,model,accuracy,f1_macro
+early_warning,LogisticRegression,0.7311,0.6098
+early_warning,RandomForest,0.7503,0.6554
+early_warning,XGBoost,0.7232,0.6481
+full_with_leakage,LogisticRegression,0.7684,0.6782
+full_with_leakage,RandomForest,0.7864,0.7075
+full_with_leakage,XGBoost,0.7684,0.7069

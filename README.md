@@ -165,3 +165,16 @@ python src/evaluate.py
 
 Python, pandas, scikit-learn, XGBoost, matplotlib/seaborn, `ucimlrepo`
 
+
+
+## Deploy the web app to Vercel
+
+The repository now contains a Vercel-ready two-service app: a responsive web interface in frontend and a FastAPI prediction endpoint in backend. Import the repository at its root. The root Vercel configuration routes /api requests to FastAPI and the remaining requests to the Vite frontend.
+
+During the backend build, Vercel fetches UCI dataset 697 and trains a compact Random Forest using only enrollment and first-semester features. The built model is bundled with the API, so normal predictions do not download the dataset or retrain on a user's request. The existing Streamlit demo and research notebooks remain available.
+
+The web app needs no API key or database. Configure no environment variables. The build requires access to the UCI dataset source. After import, check the Vercel build logs for the model-build step; the app displays an API status if the model is unavailable.
+
+For local development, install the backend packages from backend/requirements.txt, run python backend/build_model.py once, start the API with uvicorn main:app --reload from the backend folder, and run npm install then npm run dev from frontend. The frontend's local development server forwards /api requests to localhost:8000.
+
+The prediction endpoint returns the model's three class scores: Dropout, Enrolled, and Graduate. The UI also explains that this is a screening demo based on one Portuguese institution's historical dataset. It is not a diagnosis or a basis for automated student decisions.

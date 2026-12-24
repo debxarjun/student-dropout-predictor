@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f0" />
+    <meta name="description" content="An early-warning student outcome demo using enrollment and first-semester academic signals." />
+    <title>Student Success Signals</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Student Success Signals home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Student success<span class="brand-dot">.</span></span>
+        </a>
+        <div id="model-status" class="status status-checking" role="status" aria-live="polite">
+          <span class="status-dot"></span><span>Checking model</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> EARLY-WARNING DEMO</div>
+            <h1>See the signals.<br /><em>Support sooner.</em></h1>
+            <p>Explore how enrollment and first-semester information can help flag students who may need an earlier check-in.</p>
+            <div class="hero-tags">
+              <span><b>01</b> No second-semester data</span>
+              <span><b>02</b> Local prediction API</span>
+              <span><b>03</b> Human support first</span>
+            </div>
+          </div>
+          <div class="hero-note" aria-label="Model summary">
+            <div class="note-icon" aria-hidden="true">↗</div>
+            <div class="note-label">THE MODEL</div>
+            <h2>Random Forest</h2>
+            <p>Trained on early-warning features from the UCI student outcomes dataset.</p>
+            <div class="note-stat">
+              <span id="model-accuracy">—</span>
+              <small>held-out accuracy</small>
+            </div>
+            <div class="note-foot">Training metrics load from the deployed model.</div>
+          </div>
+          <div class="hero-grid" aria-hidden="true"></div>
+        </section>
+
+        <section class="workspace" aria-labelledby="workspace-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">A SMALL, EXPLAINABLE CHECK-IN</div>
+              <h2 id="workspace-title">Explore a student profile</h2>
+            </div>
+            <p>Change the fields and review all three outcome scores.</p>
+          </div>
+
+          <div class="workspace-grid">
+            <form id="predict-form" class="form-card">
+              <div class="card-heading">
+                <div class="step-number">01</div>
+                <div>
+                  <div class="eyebrow">STUDENT SIGNALS</div>
+                  <h3>Enter the available details</h3>
+                </div>
+              </div>
+
+              <fieldset>
+                <legend>Academic progress</legend>
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Admission grade <small>0–200</small></span>
+                    <input name="admission_grade" type="number" min="0" max="200" value="120" required />
+                  </label>
+                  <label class="field">
+                    <span>First-semester average <small>0–20</small></span>
+                    <input name="sem1_grade" type="number" min="0" max="20" step="0.1" value="12" required />
+                  </label>
+                  <label class="field">
+                    <span>Units enrolled <small>first semester</small></span>
+                    <input name="sem1_enrolled" type="number" min="0" max="10" value="6" required />
+                  </label>
+                  <label class="field">
+                    <span>Units approved <small>first semester</small></span>
+                    <input name="sem1_approved" type="number" min="0" max="10" value="5" required />
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Student context</legend>
+                <div class="field-grid field-grid-context">
+                  <label class="field">
+                    <span>Age at enrollment</span>
+                    <input name="age" type="number" min="17" max="60" value="19" required />
+                  </label>
+                  <label class="field">
+                    <span>Tuition fees up to date?</span>
+                    <select name="tuition_up_to_date">
+                      <option value="true" selected>Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+              <button id="predict-button" class="primary-button" type="submit">
+                <span>Explore outcome</span><span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-footnote">No student information is saved by this demo.</p>
+            </form>
+
+            <section class="result-card" aria-labelledby="result-title">
+              <div class="card-heading result-heading">
+                <div class="step-number step-number-result">02</div>
+                <div>
+                  <div class="eyebrow">MODEL OUTPUT</div>
+                  <h3 id="result-title">Outcome scores</h3>
+                </div>
+              </div>
+              <div id="result-empty" class="result-empty">
+                <div class="empty-orbit"><span>?</span></div>
+                <h4>Your result will appear here</h4>
+                <p>Submit a profile to compare the model's scores for dropout, enrolled, and graduate.</p>
+              </div>
+              <div id="result-content" class="result-content" hidden>
+                <div id="outcome-badge" class="outcome-badge">
+                  <span class="outcome-kicker">HIGHEST MODEL SCORE</span>
+                  <strong id="result-outcome">—</strong>
+                  <span id="outcome-summary"></span>
+                </div>
+                <div class="score-title">
+                  <h4>Outcome scores</h4>
+                  <span>Model output</span>
+                </div>
+                <div id="score-list" class="score-list"></div>
+                <div class="result-note">
+                  <span class="result-note-icon" aria-hidden="true">i</span>
+                  <p id="result-notice">Scores are a screening aid and do not determine a student's future.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="context-strip" aria-label="Model context">
+          <article>
+            <span class="context-index">A</span>
+            <div><h3>Early-warning framing</h3><p>Second-semester outcome columns are excluded to avoid reading later outcomes into an early signal.</p></div>
+          </article>
+          <article>
+            <span class="context-index">B</span>
+            <div><h3>One dataset, one institution</h3><p>Training data comes from a Portuguese higher-education institution and may not generalize elsewhere.</p></div>
+          </article>
+          <article>
+            <span class="context-index">C</span>
+            <div><h3>Use for a conversation</h3><p>A score can support a human check-in. It must not be used alone to make high-impact decisions.</p></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Student success signals <span class="brand-dot">·</span> portfolio demo</span>
+        <a href="https://github.com/debxarjun/student-dropout-predictor" target="_blank" rel="noreferrer">View project on GitHub ↗</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

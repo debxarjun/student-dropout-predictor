@@ -54,6 +54,33 @@
             <p>Change the fields and review all three outcome scores.</p>
           </div>
 
+          <div class="preset-section" aria-label="Try a sample student profile">
+            <div class="preset-heading">
+              <div>
+                <div class="eyebrow">GET STARTED QUICKLY</div>
+                <h3>Try a sample profile</h3>
+              </div>
+              <span>Examples only · no student data needed</span>
+            </div>
+            <div class="preset-grid">
+              <button class="preset-card" type="button" data-preset="steady">
+                <span class="preset-symbol preset-symbol-steady" aria-hidden="true">↗</span>
+                <span class="preset-copy"><strong>Steady progress</strong><small>Consistent first-semester progress</small></span>
+                <span class="preset-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="preset-card" type="button" data-preset="checkin">
+                <span class="preset-symbol preset-symbol-checkin" aria-hidden="true">◎</span>
+                <span class="preset-copy"><strong>Needs a check-in</strong><small>Some academic or financial signals</small></span>
+                <span class="preset-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="preset-card" type="button" data-preset="mixed">
+                <span class="preset-symbol preset-symbol-mixed" aria-hidden="true">∿</span>
+                <span class="preset-copy"><strong>Mixed signals</strong><small>A profile with room for context</small></span>
+                <span class="preset-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
           <div class="workspace-grid">
             <form id="predict-form" class="form-card">
               <div class="card-heading">
@@ -135,12 +162,37 @@
                   <span>Model output</span>
                 </div>
                 <div id="score-list" class="score-list"></div>
+                <section class="support-panel" aria-labelledby="support-title">
+                  <div class="support-panel-heading">
+                    <span class="support-icon" aria-hidden="true">✳</span>
+                    <div><span class="eyebrow">HUMAN SUPPORT FIRST</span><h4 id="support-title">Possible next conversation</h4></div>
+                  </div>
+                  <ul id="support-suggestions" class="support-suggestions"></ul>
+                  <p class="support-foot">These are general prompts, not model explanations or prescriptions.</p>
+                </section>
+                <div class="result-actions">
+                  <span>Result stays in this tab</span>
+                  <button id="download-report" class="secondary-button" type="button">Download summary <span aria-hidden="true">↓</span></button>
+                </div>
                 <div class="result-note">
                   <span class="result-note-icon" aria-hidden="true">i</span>
                   <p id="result-notice">Scores are a screening aid and do not determine a student's future.</p>
                 </div>
               </div>
             </section>
+          </div>
+        </section>
+
+        <section class="history-panel" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <div class="eyebrow">THIS TAB ONLY</div>
+              <h2 id="history-title">Recent checks</h2>
+            </div>
+            <button id="clear-history" class="text-button" type="button" disabled>Clear history</button>
+          </div>
+          <div id="history-list" class="history-list" aria-live="polite">
+            <div class="history-empty"><span aria-hidden="true">◷</span><p>Your recent checks will appear here for comparison.</p></div>
           </div>
         </section>
 
